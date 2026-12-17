@@ -67,8 +67,9 @@ emails to your Google address, even when the app is closed. Each person who uses
 
 1. <https://console.cloud.google.com/> → create a project → *APIs & Services → Library* → enable **Google Calendar API**.
 2. *OAuth consent screen* → External → fill in the app name and your email → add the Calendar scope
-   `.../auth/calendar.events` → add every person who will use it under **Test users** (up to 100 while the app is unverified; Google shows
-   an "unverified app" warning until you submit it for verification).
+   `.../auth/calendar.events` → set *Publishing status* to **In production**. The live Tadbeer deployment is verified by Google, so
+   anyone can sign in with no "unverified app" warning. A new deployment of your own starts unverified: until Google verifies it,
+   only the people you add under **Test users** (up to 100) can sign in, and they see the warning.
 3. *Credentials → Create credentials → OAuth client ID → Web application*. Under **Authorized JavaScript origins** add
    `http://localhost:5173` and your site, e.g. `https://<your-user>.github.io` (origin only, no path).
 4. Copy the **Client ID** (it is public, not a secret) into *Settings → Google account → Client ID*, or set it at build time with
